@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Book — Донских Недвижимость</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #8B1A1A;
+    --primary-hover: #A01F1F;
+    --bg: #F7F4F0;
+    --bg-warm: #EDE8E1;
+    --dark: #1C1C1E;
+    --neutral: #3D3D3D;
+    --muted: #7A7570;
+    --accent: #C0392B;
+    --white: #F2F2F2;
+    --divider: rgba(28,28,30,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'Manrope', sans-serif;
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 55% 45%;
+    align-items: center;
+    padding: 80px;
+    gap: 60px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .hero-label {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 72px;
+    line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .hero-divider {
+    width: 64px;
+    height: 2px;
+    background: var(--primary);
+    margin: 28px 0;
+  }
+
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--neutral);
+    margin-bottom: 48px;
+    line-height: 1.5;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-bottom: 52px;
+    padding-top: 32px;
+    border-top: 1px solid var(--divider);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 40px;
+    color: var(--primary);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 16px 36px;
+    border-radius: 2px;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .hero-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .photo-frame {
+    width: 400px;
+    height: 500px;
+    background: var(--bg-warm);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(15%);
+  }
+
+  /* ── SECTION ── */
+  section {
+    padding: 80px;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .section-num {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 36px;
+    color: var(--dark);
+    margin-bottom: 48px;
+  }
+
+  /* ── PALETTE ── */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+
+  .color-card { border-radius: 2px; overflow: hidden; }
+
+  .color-swatch { height: 80px; }
+
+  .color-info {
+    padding: 12px;
+    background: var(--white);
+    border: 1px solid var(--divider);
+    border-top: none;
+  }
+
+  .color-name {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    color: var(--dark);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .color-hex {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .type-samples { display: flex; flex-direction: column; gap: 48px; }
+
+  .type-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 32px;
+    align-items: start;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .type-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .type-meta { }
+
+  .type-role {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+
+  .type-specs {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── LOGO ── */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .logo-card {
+    border-radius: 2px;
+    padding: 64px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    min-height: 240px;
+  }
+
+  .logo-light { background: var(--white); border: 1px solid var(--divider); }
+  .logo-dark  { background: var(--dark); }
+  .logo-burg  { background: var(--primary); }
+
+  .wordmark-main {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 52px;
+    letter-spacing: 0.04em;
+    display: block;
+    line-height: 1;
+  }
+
+  .wm-dark  { color: var(--dark); }
+  .wm-light { color: var(--bg); }
+
+  .wordmark-line-dark  { display: block; width: 100%; height: 1px; background: var(--primary); margin: 8px 0; }
+  .wordmark-line-light { display: block; width: 100%; height: 1px; background: rgba(245,240,235,0.4); margin: 8px 0; }
+
+  .wordmark-sub-dark  { font-family:'Manrope',sans-serif; font-weight:300; font-size:9px; letter-spacing:0.25em; color:var(--muted); text-transform:uppercase; }
+  .wordmark-sub-light { font-family:'Manrope',sans-serif; font-weight:300; font-size:9px; letter-spacing:0.25em; color:rgba(245,240,235,0.5); text-transform:uppercase; }
+
+  .monogram-text {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 100px;
+    color: var(--bg);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    opacity: 0.9;
+  }
+
+  .logo-label {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .logo-dark .logo-label, .logo-burg .logo-label { color: rgba(245,240,235,0.4); }
+
+  /* ── CARDS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .preview-card {
+    border-radius: 2px;
+    aspect-ratio: 1;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-dark { background: var(--dark); }
+  .card-burg { background: var(--primary); }
+  .card-warm { background: var(--white); border: 1px solid var(--divider); border-left: 3px solid var(--accent); }
+
+  .card-heading {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 19px;
+    line-height: 1.2;
+    color: var(--bg);
+  }
+
+  .card-warm .card-heading { color: var(--dark); }
+
+  .card-sep { width: 32px; height: 1px; background: var(--accent); margin: 14px 0; opacity: 0.7; }
+
+  .card-body {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 1.65;
+    color: rgba(245,240,235,0.65);
+    flex: 1;
+  }
+
+  .card-warm .card-body { color: var(--neutral); }
+
+  .card-cta {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .card-warm .card-cta { color: var(--primary); }
+
+  .card-wm {
+    position: absolute;
+    bottom: 16px; right: 18px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: rgba(245,240,235,0.2);
+  }
+
+  .card-warm .card-wm { color: rgba(13,13,13,0.12); }
+
+  .card-quote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(245,240,235,0.85);
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .card-quote-attr {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(245,240,235,0.35);
+  }
+
+  /* ── BUSINESS CARD ── */
+  .bc-row {
+    display: flex;
+    gap: 24px;
+    max-width: 640px;
+  }
+
+  .bc {
+    flex: 1;
+    border-radius: 4px;
+    padding: 28px 32px;
+    aspect-ratio: 1.75;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .bc-front { background: var(--white); border: 1px solid var(--divider); }
+  .bc-back  { background: var(--primary); }
+
+  .bc-wm { font-family:'Playfair Display',serif; font-weight:700; font-size:22px; letter-spacing:0.04em; color:var(--dark); }
+  .bc-line { display:block; width:56px; height:1px; background:var(--primary); margin:6px 0; }
+  .bc-sub { font-family:'Manrope',sans-serif; font-weight:300; font-size:8px; letter-spacing:0.2em; color:var(--muted); text-transform:uppercase; }
+  .bc-contacts { font-family:'Manrope',sans-serif; font-weight:300; font-size:9px; color:var(--muted); line-height:1.7; }
+
+  .bc-name { font-family:'Playfair Display',serif; font-style:italic; font-size:18px; color:var(--bg); }
+  .bc-phone { font-family:'Manrope',sans-serif; font-weight:600; font-size:13px; color:var(--white); }
+  .bc-city { font-family:'Manrope',sans-serif; font-weight:300; font-size:8px; letter-spacing:0.22em; color:rgba(245,240,235,0.45); text-transform:uppercase; }
+
+  /* ── FORBIDDEN ── */
+  .forbidden-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 16px;
+  }
+
+  .forbidden-card {
+    background: var(--white);
+    border: 1px solid var(--divider);
+    border-radius: 2px;
+    padding: 20px;
+  }
+
+  .forbidden-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+    filter: grayscale(1);
+    opacity: 0.4;
+  }
+
+  .forbidden-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+
+  .forbidden-desc {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 48px 24px; min-height: auto; gap: 40px; }
+    .hero-name { font-size: 52px; }
+    .hero-photo { order: -1; }
+    .photo-frame { width: 100%; height: 320px; }
+    section { padding: 56px 24px; }
+    .section-title { font-size: 28px; }
+    .palette-grid { grid-template-columns: repeat(3,1fr); }
+    .type-row { grid-template-columns: 1fr; gap: 16px; }
+    .logo-grid { grid-template-columns: 1fr; }
+    .wordmark-main { font-size: 36px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .bc-row { flex-direction: column; max-width: 100%; }
+    .forbidden-grid { grid-template-columns: 1fr 1fr; }
+    .brand-footer { padding: 32px 24px; flex-direction: column; gap: 12px; text-align: center; }
+    .hero-tagline { font-size: 18px; }
+    .hero-cta { font-size: 11px; padding: 14px 24px; }
+    /* manifesto */
+    section[style*="background:var(--dark)"] div[style*="font-size:52px"] { font-size: 32px !important; }
+    section[style*="background:var(--dark)"] div[style*="font-size:44px"] { font-size: 32px !important; }
+    /* forbidden mobile */
+    section[style*="background:var(--dark)"] div[style*="grid-template-columns:1fr 1fr"] { display: flex !important; flex-direction: column !important; }
+    section[style*="background:var(--dark)"] div[style*="font-size:28px"] { font-size: 20px !important; }
+    section[style*="background:var(--dark)"] div[style*="font-size:36px"] { font-size: 24px !important; }
+    /* logo hero block */
+    div[style*="font-size:96px"] { font-size: 52px !important; }
+  }
+
+  /* ── FOOTER ── */
+  .brand-footer {
+    padding: 40px 80px;
+    background: var(--dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-wm { font-family:'Playfair Display',serif; font-weight:700; font-size:22px; color:var(--bg); letter-spacing:0.04em; }
+  .footer-meta { font-family:'Manrope',sans-serif; font-weight:300; font-size:11px; color:rgba(245,240,235,0.3); letter-spacing:0.08em; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" style="border-bottom:1px solid var(--divider);">
+  <div>
+    <div class="hero-label">Агентство недвижимости · Нижний Новгород</div>
+    <div class="hero-name">Ксения<br>Донских</div>
+    <div class="hero-divider"></div>
+    <div class="hero-tagline">Риэлтор, который думает<br>как инвестор.</div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:52px;">
+      <a class="hero-cta" href="#" style="background:var(--primary);">Обсудить вашу ситуацию</a>
+      <a class="hero-cta" href="#" style="background:transparent;color:var(--dark);border:1px solid var(--dark);">Посмотреть кейсы</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <div class="photo-frame">
+      <img src="photos/photo_2026-04-15 21.11.05.jpeg" alt="Ксения Донских"
+           onerror="this.parentElement.style.background='#EDE8E1'">
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section style="background:var(--dark);padding:100px 80px;border-bottom:none;">
+  <div style="max-width:880px;margin:0 auto;text-align:center;">
+    <div style="font-family:'Manrope',sans-serif;font-weight:300;font-size:11px;letter-spacing:0.35em;color:var(--primary);text-transform:uppercase;margin-bottom:48px;">Позиционирование</div>
+    <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:52px;line-height:1.15;color:var(--bg);margin-bottom:40px;">
+      За каждой сделкой —<br>чья-то жизнь.
+    </div>
+    <div style="width:48px;height:1px;background:var(--primary);margin:0 auto 40px;"></div>
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:22px;color:rgba(245,240,235,0.55);line-height:1.6;margin-bottom:56px;">
+      «Я знаю рынок Нижнего изнутри: цены, застройщиков, схемы.<br>Нахожу лучшее из возможного — и прохожу весь путь рядом.»
+    </div>
+    <div style="display:flex;justify-content:center;gap:64px;">
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:44px;color:var(--primary);line-height:1;">7</div>
+        <div style="font-family:'Manrope',sans-serif;font-weight:300;font-size:10px;letter-spacing:0.18em;color:rgba(245,240,235,0.35);text-transform:uppercase;margin-top:6px;">лет в профессии</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:44px;color:var(--primary);line-height:1;">300+</div>
+        <div style="font-family:'Manrope',sans-serif;font-weight:300;font-size:10px;letter-spacing:0.18em;color:rgba(245,240,235,0.35);text-transform:uppercase;margin-top:6px;">клиентов</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:44px;color:var(--primary);line-height:1;">77%</div>
+        <div style="font-family:'Manrope',sans-serif;font-weight:300;font-size:10px;letter-spacing:0.18em;color:rgba(245,240,235,0.35);text-transform:uppercase;margin-top:6px;">по рекомендации</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PALETTE -->
+<section>
+  <div class="section-num">01</div>
+  <div class="section-title">Цветовая палитра</div>
+  <div class="palette-grid">
+    <div class="color-card">
+      <div class="color-swatch" style="background:#8B1A1A;"></div>
+      <div class="color-info">
+        <span class="color-name">Бордо</span>
+        <span class="color-hex">#8B1A1A · Первичный</span>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#C0392B;"></div>
+      <div class="color-info">
+        <span class="color-name">Красный сигнал</span>
+        <span class="color-hex">#C0392B · Акцент</span>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#1C1C1E;"></div>
+      <div class="color-info">
+        <span class="color-name">Графит</span>
+        <span class="color-hex">#1C1C1E · Тёмный</span>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#3D3D3D;"></div>
+      <div class="color-info">
+        <span class="color-name">Тёмный графит</span>
+        <span class="color-hex">#3D3D3D · Нейтральный</span>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#F7F4F0; border:1px solid #ddd;"></div>
+      <div class="color-info">
+        <span class="color-name">Тёплый белый</span>
+        <span class="color-hex">#F7F4F0 · Фон сайта</span>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-swatch" style="background:#EDE8E1; border:1px solid #ddd;"></div>
+      <div class="color-info">
+        <span class="color-name">Льняной</span>
+        <span class="color-hex">#EDE8E1 · Вторичный фон</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPOGRAPHY -->
+<section>
+  <div class="section-num">02</div>
+  <div class="section-title">Типографика</div>
+  <div class="type-samples">
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Playfair Display</div>
+        <div class="type-specs">Bold 700<br>Заголовки, логотип,<br>крупные акценты</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:56px;line-height:1.1;color:var(--dark);">
+        Донских Недвижимость
+      </div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Playfair Italic</div>
+        <div class="type-specs">Regular Italic 400<br>Цитаты клиентов,<br>подзаголовки</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:28px;color:var(--neutral);line-height:1.4;">
+        «Риэлтор, который думает как инвестор.»
+      </div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Manrope Regular</div>
+        <div class="type-specs">Regular 400<br>Основной текст,<br>описания</div>
+      </div>
+      <div style="font-family:'Manrope',sans-serif;font-weight:400;font-size:16px;color:var(--neutral);line-height:1.75;max-width:560px;">
+        7 лет работы в недвижимости Нижнего Новгорода. Специализация — все типы сделок с акцентом на комфорт- и бизнес-класс. 77% клиентов обращаются повторно или по рекомендации.
+      </div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="type-role">Manrope SemiBold</div>
+        <div class="type-specs">SemiBold 600<br>Кнопки, теги,<br>навигация</div>
+      </div>
+      <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+        <span style="background:var(--primary);color:#fff;font-family:'Manrope',sans-serif;font-weight:600;font-size:12px;padding:10px 24px;border-radius:2px;letter-spacing:0.08em;text-transform:uppercase;">Обсудить ситуацию</span>
+        <span style="font-family:'Manrope',sans-serif;font-weight:600;font-size:11px;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;">Нижний Новгород</span>
+        <span style="font-family:'Manrope',sans-serif;font-weight:600;font-size:11px;letter-spacing:0.1em;color:var(--accent);text-transform:uppercase;">Сложная ипотека →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO -->
+<section>
+  <div class="section-num">03</div>
+  <div class="section-title">Логотип</div>
+
+  <!-- Hero logo block — бордо, full width -->
+  <div style="background:var(--primary);border-radius:2px;padding:80px;text-align:center;margin-bottom:24px;">
+    <div style="font-family:'Manrope',sans-serif;font-weight:300;font-size:10px;letter-spacing:0.35em;color:rgba(245,240,235,0.4);text-transform:uppercase;margin-bottom:32px;">Агентство недвижимости</div>
+    <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:96px;letter-spacing:0.06em;color:var(--bg);line-height:1;display:block;">ДОНСКИХ</div>
+    <div style="width:80px;height:1px;background:rgba(245,240,235,0.3);margin:24px auto;"></div>
+    <div style="font-family:'Manrope',sans-serif;font-weight:300;font-size:10px;letter-spacing:0.3em;color:rgba(245,240,235,0.35);text-transform:uppercase;">Нижний Новгород · Россия</div>
+  </div>
+
+  <div class="logo-grid">
+    <div class="logo-card logo-light">
+      <div style="text-align:center;">
+        <span class="wordmark-main wm-dark">ДОНСКИХ</span>
+        <span class="wordmark-line-dark"></span>
+        <span class="wordmark-sub-dark">Недвижимость · Нижний Новгород</span>
+      </div>
+      <div class="logo-label">Основной — на светлом</div>
+    </div>
+    <div class="logo-card logo-dark">
+      <div style="text-align:center;">
+        <span class="wordmark-main wm-light">ДОНСКИХ</span>
+        <span class="wordmark-line-light"></span>
+        <span class="wordmark-sub-light">Недвижимость · Нижний Новгород</span>
+      </div>
+      <div class="logo-label">Инверсия — на тёмном</div>
+    </div>
+    <div class="logo-card logo-burg">
+      <span class="monogram-text">Д</span>
+      <div style="font-family:'Manrope',sans-serif;font-weight:300;font-size:10px;letter-spacing:0.3em;color:rgba(245,240,235,0.4);text-transform:uppercase;text-align:center;">ДОНСКИХ</div>
+      <div class="logo-label">Значок — иконка сайта, аватар</div>
+    </div>
+    <div class="logo-card logo-light" style="flex-direction:row;gap:40px;align-items:center;justify-content:flex-start;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:28px;color:var(--dark);letter-spacing:0.04em;">ДОНСКИХ</div>
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:var(--dark);letter-spacing:0.04em;opacity:0.5;">ДОНСКИХ</div>
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:12px;color:var(--dark);letter-spacing:0.04em;opacity:0.25;">ДОНСКИХ</div>
+      </div>
+      <div class="logo-label" style="text-align:left;">Масштабирование<br>логотипа</div>
+    </div>
+  </div>
+</section>
+
+<!-- CARD PREVIEWS -->
+<section style="background:var(--bg-warm);">
+  <div class="section-num">04</div>
+  <div class="section-title">Карточки контента</div>
+  <div class="cards-grid">
+
+    <div class="preview-card card-burg">
+      <div>
+        <div class="card-heading">ТОП-5 квартир<br>до 5 млн в НН</div>
+        <div class="card-sep"></div>
+      </div>
+      <div class="card-body">
+        Материнский капитал — первый взнос<br>
+        Семейная ипотека — платёж от 23 000 ₽<br>
+        Аренда покрывает ипотеку полностью
+      </div>
+      <div class="card-cta">Напишите «подборка» →</div>
+      <div class="card-wm">Д</div>
+    </div>
+
+    <div class="preview-card card-warm">
+      <div>
+        <div class="card-heading" style="color:var(--dark);">Почему квартира<br>не продаётся?</div>
+        <div class="card-sep"></div>
+      </div>
+      <div class="card-body" style="color:var(--neutral);">
+        Иногда дело не в цене.<br>
+        Иногда собственник внутренне<br>
+        не готов отпустить жильё.<br><br>
+        Я работаю с этим тоже.
+      </div>
+      <div class="card-cta" style="color:var(--primary);">АН Донских</div>
+      <div class="card-wm" style="color:rgba(13,13,13,0.1);">Д</div>
+    </div>
+
+    <div class="preview-card card-dark">
+      <div style="font-family:'Playfair Display',serif;font-size:40px;opacity:0.15;line-height:1;">"</div>
+      <div class="card-quote-text">
+        Вы первый человек, в котором я видела, что вам не всё равно на нашу ситуацию.
+      </div>
+      <div class="card-quote-attr">— клиент АН Донских, 2025</div>
+      <div class="card-wm">Д</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BUSINESS CARD -->
+<section>
+  <div class="section-num">05</div>
+  <div class="section-title">Визитная карточка</div>
+  <div class="bc-row">
+    <div class="bc bc-front">
+      <div>
+        <div class="bc-wm">ДОНСКИХ</div>
+        <span class="bc-line"></span>
+        <div class="bc-sub">Агентство недвижимости</div>
+      </div>
+      <div class="bc-contacts">
+        +7 (986) 759-34-29<br>
+        ksdonskih@yandex.ru<br>
+        Нижний Новгород
+      </div>
+    </div>
+    <div class="bc bc-back">
+      <div class="bc-name">Ксения Донских</div>
+      <div>
+        <div class="bc-phone">+7 (986) 759-34-29</div>
+        <div class="bc-city" style="margin-top:8px;">Нижний Новгород · РФ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORBIDDEN -->
+<section style="background:var(--dark);padding:80px;">
+  <div class="section-num" style="color:rgba(245,240,235,0.3);">06</div>
+  <div class="section-title" style="color:var(--bg);">Это не ДОНСКИХ</div>
+
+  <div style="display:flex;flex-direction:column;gap:0;">
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(245,240,235,0.08);">
+      <div style="padding:40px 0 40px;border-right:1px solid rgba(245,240,235,0.08);padding-right:48px;">
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:28px;color:rgba(245,240,235,0.15);text-decoration:line-through;text-decoration-color:var(--primary);text-decoration-thickness:2px;margin-bottom:16px;">Домики и ключи</div>
+        <div style="font-family:'Manrope',sans-serif;font-weight:300;font-size:13px;color:rgba(245,240,235,0.4);line-height:1.7;">Каждое второе агентство в России использует этот набор. Мы не среди них.</div>
+      </div>
+      <div style="padding:40px 0 40px;padding-left:48px;">
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:28px;color:rgba(245,240,235,0.15);text-decoration:line-through;text-decoration-color:var(--primary);text-decoration-thickness:2px;margin-bottom:16px;">Золото и тёмно-синий</div>
+        <div style="font-family:'Manrope',sans-serif;font-weight:300;font-size:13px;color:rgba(245,240,235,0.4);line-height:1.7;">Это Sotheby's. Донских — другая история. Копировать чужой стиль — значит отказаться от своего.</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(245,240,235,0.08);">
+      <div style="padding:40px 0 40px;border-right:1px solid rgba(245,240,235,0.08);padding-right:48px;">
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:28px;color:rgba(245,240,235,0.15);text-decoration:line-through;text-decoration-color:var(--primary);text-decoration-thickness:2px;margin-bottom:16px;">Рукопожатие и офисы</div>
+        <div style="font-family:'Manrope',sans-serif;font-weight:300;font-size:13px;color:rgba(245,240,235,0.4);line-height:1.7;">Фотографии из банков стоков. Безликий корпоративный тон. Когда нет лица — нет и доверия.</div>
+      </div>
+      <div style="padding:40px 0 40px;padding-left:48px;">
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:28px;color:rgba(245,240,235,0.15);text-decoration:line-through;text-decoration-color:var(--primary);text-decoration-thickness:2px;margin-bottom:16px;">Стрелки роста и графики</div>
+        <div style="font-family:'Manrope',sans-serif;font-weight:300;font-size:13px;color:rgba(245,240,235,0.4);line-height:1.7;">Агрессивный инвестиционный сигнал не про людей. Мы работаем с жизнями, не с котировками.</div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid rgba(245,240,235,0.08);padding-top:40px;">
+      <div style="font-family:'Manrope',sans-serif;font-weight:300;font-size:11px;letter-spacing:0.25em;color:var(--primary);text-transform:uppercase;">Главное правило</div>
+      <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:36px;color:var(--bg);margin-top:16px;line-height:1.2;">Если это мог сделать любой риэлтор —<br>значит, это не для нас.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="brand-footer">
+  <div class="footer-wm">ДОНСКИХ</div>
+  <div class="footer-meta">Брендгайд · Агентство недвижимости · 2026</div>
+</div>
+
+</body>
+</html>
